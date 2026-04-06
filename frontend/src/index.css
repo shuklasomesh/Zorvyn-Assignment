@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #0a0a0f;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0f0f1a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e1e2e;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6;
+  }
+}
+
+@layer components {
+  /* Glass card effect */
+  .glass-card {
+    @apply bg-zorvyn-card border border-zorvyn-border rounded-xl backdrop-blur-sm;
+    background: rgba(19, 19, 31, 0.8);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-200 hover:border-zorvyn-blue/30 hover:shadow-lg hover:shadow-zorvyn-blue/5;
+  }
+
+  /* Live status pip */
+  .live-pip {
+    @apply relative flex items-center gap-2;
+  }
+
+  .live-pip::before {
+    content: '';
+    @apply w-2 h-2 rounded-full bg-zorvyn-green inline-block;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    animation: pulse-pip 2s infinite;
+  }
+
+  /* Blue glow button */
+  .btn-primary {
+    @apply bg-zorvyn-blue hover:bg-zorvyn-blue-hover text-white font-semibold px-5 py-2.5 rounded-lg transition-all duration-200;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 28px rgba(59, 130, 246, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply bg-zorvyn-border hover:bg-zorvyn-border/80 text-zorvyn-text font-medium px-5 py-2.5 rounded-lg transition-all duration-200 border border-zorvyn-border/60;
+  }
+
+  .btn-danger {
+    @apply bg-zorvyn-red/10 hover:bg-zorvyn-red/20 text-zorvyn-red font-medium px-4 py-2 rounded-lg transition-all duration-200 border border-zorvyn-red/20;
+  }
+
+  /* Input styles */
+  .input-field {
+    @apply w-full bg-zorvyn-surface border border-zorvyn-border rounded-lg px-4 py-2.5 text-zorvyn-text placeholder-zorvyn-muted focus:outline-none focus:border-zorvyn-blue/60 focus:ring-1 focus:ring-zorvyn-blue/30 transition-all duration-200 text-sm;
+  }
+
+  /* Table styles */
+  .data-table {
+    @apply w-full text-sm;
+  }
+
+  .data-table thead tr {
+    @apply border-b border-zorvyn-border;
+  }
+
+  .data-table thead th {
+    @apply text-zorvyn-muted font-medium text-xs uppercase tracking-wider px-4 py-3 text-left;
+  }
+
+  .data-table tbody tr {
+    @apply border-b border-zorvyn-border/40 hover:bg-zorvyn-blue/5 transition-colors duration-150;
+  }
+
+  .data-table tbody td {
+    @apply px-4 py-3.5 text-zorvyn-text;
+  }
+
+  /* Badge */
+  .badge-income {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-zorvyn-green/10 text-zorvyn-green border border-zorvyn-green/20;
+  }
+
+  .badge-expense {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-zorvyn-red/10 text-zorvyn-red border border-zorvyn-red/20;
+  }
+
+  .badge-admin {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-zorvyn-blue/10 text-zorvyn-blue border border-zorvyn-blue/20;
+  }
+
+  .badge-analyst {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-zorvyn-purple/10 text-zorvyn-purple border border-zorvyn-purple/20;
+  }
+
+  .badge-viewer {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-zorvyn-muted/10 text-zorvyn-muted border border-zorvyn-muted/20;
+  }
+}
+
+@keyframes pulse-pip {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
+  50% { opacity: 0.6; box-shadow: 0 0 4px rgba(34, 197, 94, 0.3); }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #e2e8f0 0%, #3b82f6 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Blue dot grid background */
+.dot-grid {
+  background-image: radial-gradient(rgba(59,130,246,0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
